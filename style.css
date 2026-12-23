@@ -1,0 +1,1161 @@
+/* ========================================================
+   TAMAPALS - VIRTUAL PET GAME STYLESHEET
+   A modern, kawaii, responsive virtual pet experience
+   ======================================================== */
+
+:root {
+    /* Palette: Day theme */
+    --bg-gradient: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+    --room-wall: #FFF7ED;
+    --room-floor: #FED7AA;
+    --card-bg: rgba(255, 255, 255, 0.88);
+    --card-border: #FBCFE8;
+    --text-primary: #374151;
+    --text-muted: #6B7280;
+    --accent-pink: #F43F5E;
+    --accent-purple: #A855F7;
+    --accent-yellow: #F59E0B;
+    --accent-blue: #0EA5E9;
+    --accent-green: #10B981;
+
+    /* Status Bar Colors */
+    --bar-hunger: linear-gradient(90deg, #F97316, #FB923C);
+    --bar-happy: linear-gradient(90deg, #EC4899, #F472B6);
+    --bar-energy: linear-gradient(90deg, #FBBF24, #FCD34D);
+    --bar-clean: linear-gradient(90deg, #06B6D4, #38BDF8);
+    --bar-xp: linear-gradient(90deg, #8B5CF6, #C084FC);
+
+    --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    --shadow-pop: 0 14px 30px rgba(244, 63, 94, 0.2);
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+    --radius-full: 9999px;
+    --font-heading: 'Fredoka', cursive, sans-serif;
+    --font-body: 'Nunito', sans-serif;
+}
+
+/* Night / Dark Mode */
+body.night-mode {
+    --bg-gradient: linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #0F172A 100%);
+    --room-wall: #1E293B;
+    --room-floor: #0F172A;
+    --card-bg: rgba(30, 41, 59, 0.92);
+    --card-border: #334155;
+    --text-primary: #F8FAFC;
+    --text-muted: #94A3B8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    transition: background 0.6s ease;
+    overflow-x: hidden;
+}
+
+/* Base Game Container */
+.game-container {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 2px solid var(--card-border);
+    border-radius: 32px;
+    box-shadow: var(--shadow-soft);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ========================================================
+   HEADER & PROFILE
+   ======================================================== */
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed rgba(244, 63, 94, 0.15);
+}
+
+.user-info {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.coin-badge, .level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #FFFBEB;
+    border: 1.5px solid #FDE68A;
+    color: #B45309;
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    box-shadow: 0 2px 5px rgba(245, 158, 11, 0.15);
+}
+
+.level-badge {
+    background: #F3E8FF;
+    border-color: #E9D5FF;
+    color: #7E22CE;
+}
+
+.lvl-tag {
+    font-size: 0.7rem;
+    font-weight: 900;
+}
+
+.header-center {
+    text-align: center;
+}
+
+.pet-name-display {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--accent-pink);
+    line-height: 1.1;
+}
+
+.pet-stage-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(244, 63, 94, 0.1);
+    color: var(--accent-pink);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    margin-top: 2px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.icon-btn {
+    background: white;
+    border: 1.5px solid rgba(0,0,0,0.06);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+body.night-mode .icon-btn {
+    background: #334155;
+    border-color: #475569;
+}
+
+.icon-btn:hover {
+    transform: scale(1.08);
+}
+
+.icon-btn:active {
+    transform: scale(0.92);
+}
+
+/* ========================================================
+   PET STAGE / ROOM
+   ======================================================== */
+.pet-stage {
+    position: relative;
+    height: 290px;
+    background: linear-gradient(180deg, var(--room-wall) 0%, var(--room-wall) 74%, var(--room-floor) 74%, var(--room-floor) 100%);
+    border-radius: var(--radius-lg);
+    border: 2px solid rgba(0,0,0,0.04);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 24px;
+}
+
+/* Room Window */
+.room-decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.window {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    width: 68px;
+    height: 78px;
+    background: #BAE6FD;
+    border: 4px solid #FFFFFF;
+    border-radius: 34px 34px 8px 8px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.1), 0 3px 8px rgba(0,0,0,0.06);
+    overflow: hidden;
+    transition: background 0.6s ease;
+}
+
+body.night-mode .window {
+    background: #0F172A;
+}
+
+.sky-elements {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.sun-moon {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 1.1rem;
+    transition: transform 0.6s ease;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    height: 8px;
+    animation: floatCloud 14s linear infinite;
+}
+
+.cloud-1 {
+    width: 22px;
+    top: 26px;
+    left: -20px;
+}
+
+.cloud-2 {
+    width: 16px;
+    top: 42px;
+    left: -30px;
+    animation-delay: 6s;
+}
+
+@keyframes floatCloud {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(110px); }
+}
+
+.stars {
+    display: none;
+    position: absolute;
+    inset: 0;
+}
+
+body.night-mode .stars {
+    display: block;
+    background-image: radial-gradient(circle, #FFF 1px, transparent 1px);
+    background-size: 14px 14px;
+}
+
+.room-shelf {
+    position: absolute;
+    top: 36px;
+    right: 22px;
+    display: flex;
+    gap: 12px;
+    font-size: 1.5rem;
+}
+
+.lamp {
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.15s ease;
+}
+
+.lamp:active {
+    transform: scale(1.2);
+}
+
+/* Speech Bubble */
+.speech-bubble {
+    position: absolute;
+    top: 14px;
+    background: #FFFFFF;
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 8px 14px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1.5px solid var(--card-border);
+    max-width: 200px;
+    text-align: center;
+    z-index: 10;
+    animation: bubbleBounce 3s ease-in-out infinite;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px 7px 0 7px;
+    border-style: solid;
+    border-color: #FFFFFF transparent transparent transparent;
+}
+
+@keyframes bubbleBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+/* Pet Avatar Wrapper */
+.pet-wrapper {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.pet-click-catcher {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    z-index: 20;
+}
+
+.pet-avatar {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pet-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.pet-ground-shadow {
+    fill: rgba(0, 0, 0, 0.08);
+    transition: rx 0.3s, ry 0.3s;
+}
+
+/* Pet Accessories */
+.hat-slot {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.3rem;
+    z-index: 25;
+    pointer-events: none;
+    transition: transform 0.2s;
+}
+
+/* Poop Pile */
+.poop-pile {
+    position: absolute;
+    bottom: 20px;
+    right: 12px;
+    font-size: 2rem;
+    animation: poopWiggle 2s infinite ease-in-out;
+    cursor: pointer;
+    z-index: 15;
+}
+
+@keyframes poopWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+}
+
+/* Sleep Zzz Floating */
+.sleep-zzz {
+    position: absolute;
+    top: 10px;
+    right: 30px;
+    display: flex;
+    gap: 3px;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    color: #6366F1;
+    z-index: 15;
+}
+
+.sleep-zzz span {
+    animation: zzzFloat 2.2s infinite ease-in-out;
+}
+.sleep-zzz span:nth-child(1) { font-size: 1rem; animation-delay: 0s; }
+.sleep-zzz span:nth-child(2) { font-size: 1.3rem; animation-delay: 0.4s; }
+.sleep-zzz span:nth-child(3) { font-size: 1.6rem; animation-delay: 0.8s; }
+
+@keyframes zzzFloat {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+    50% { opacity: 1; transform: translate(6px, -14px) scale(1); }
+    100% { opacity: 0; transform: translate(12px, -28px) scale(1.3); }
+}
+
+/* ========================================================
+   PET ANIMATION STATES
+   ======================================================== */
+.pet-idle {
+    animation: petBreathe 3s ease-in-out infinite;
+}
+
+@keyframes petBreathe {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.04, 0.96) translateY(2px); }
+}
+
+.pet-jump {
+    animation: petHop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes petHop {
+    0% { transform: scale(1, 1) translateY(0); }
+    40% { transform: scale(0.9, 1.15) translateY(-32px); }
+    70% { transform: scale(1.1, 0.9) translateY(4px); }
+    100% { transform: scale(1, 1) translateY(0); }
+}
+
+.pet-happy-dance {
+    animation: petDance 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes petDance {
+    0% { transform: rotate(-7deg) scale(1.05, 0.95); }
+    100% { transform: rotate(7deg) scale(1.05, 0.95) translateY(-10px); }
+}
+
+.pet-eating {
+    animation: petMunch 0.3s ease-in-out 4;
+}
+
+@keyframes petMunch {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.08, 0.92); }
+}
+
+.pet-sleeping {
+    animation: petSnooze 4s ease-in-out infinite;
+}
+
+@keyframes petSnooze {
+    0%, 100% { transform: scale(1, 0.94) translateY(4px); }
+    50% { transform: scale(1.03, 0.92) translateY(5px); }
+}
+
+.pet-sick {
+    animation: petShiver 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes petShiver {
+    0% { transform: translateX(-2px) scale(0.96); }
+    100% { transform: translateX(2px) scale(0.96); }
+}
+
+.egg-wiggle {
+    animation: eggShake 1.2s ease-in-out infinite;
+    cursor: pointer;
+}
+
+@keyframes eggShake {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-8deg); }
+    40% { transform: rotate(8deg); }
+    60% { transform: rotate(-4deg); }
+    80% { transform: rotate(4deg); }
+}
+
+/* Floating FX (Hearts, stars, +XP) */
+.floating-fx {
+    position: absolute;
+    pointer-events: none;
+    font-weight: 800;
+    font-size: 1.15rem;
+    animation: floatUpFade 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 30;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+@keyframes floatUpFade {
+    0% { opacity: 0; transform: translateY(0) scale(0.6); }
+    20% { opacity: 1; transform: translateY(-10px) scale(1.2); }
+    80% { opacity: 1; transform: translateY(-40px) scale(1); }
+    100% { opacity: 0; transform: translateY(-55px) scale(0.8); }
+}
+
+/* ========================================================
+   STATUS PROGRESS BARS
+   ======================================================== */
+.status-panel {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1.5px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+body.night-mode .status-panel {
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.xp-bar-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.xp-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: #E5E7EB;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+}
+
+body.night-mode .progress-bar-bg {
+    background: #334155;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.xp-fill { background: var(--bar-xp); }
+.hunger-fill { background: var(--bar-hunger); }
+.happy-fill { background: var(--bar-happy); }
+.energy-fill { background: var(--bar-energy); }
+.clean-fill { background: var(--bar-clean); }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.stat-head {
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.stat-icon {
+    font-size: 0.95rem;
+    margin-right: 4px;
+}
+
+.stat-title {
+    color: var(--text-muted);
+    flex-grow: 1;
+}
+
+.stat-val {
+    font-weight: 800;
+    font-size: 0.82rem;
+}
+
+/* Low warning pulse */
+.stat-card.warning .stat-val {
+    color: var(--accent-pink);
+    animation: alertBlink 1s infinite;
+}
+
+@keyframes alertBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ========================================================
+   PRIMARY ACTION BUTTONS DOCK
+   ======================================================== */
+.actions-dock {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    padding-top: 4px;
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 4px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--card-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    outline: none;
+}
+
+body.night-mode .action-btn {
+    background: #1E293B;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-pop);
+}
+
+.action-btn:active {
+    transform: translateY(1px) scale(0.95);
+}
+
+.action-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+    margin-bottom: 4px;
+    transition: transform 0.2s ease;
+}
+
+.action-btn:hover .action-icon {
+    transform: scale(1.15);
+}
+
+.action-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+/* When Pet is sleeping, disable other buttons visual hint */
+.actions-dock.pet-asleep .action-btn:not(#btnSleep) {
+    opacity: 0.45;
+    pointer-events: none;
+    filter: grayscale(0.5);
+}
+
+/* ========================================================
+   MODALS & POPUPS
+   ======================================================== */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+.modal-backdrop.hidden {
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-box {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 400px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.night-mode .modal-box {
+    background: #1E293B;
+}
+
+.modal-box.modal-lg {
+    max-width: 440px;
+}
+
+@keyframes modalPop {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1.5px solid rgba(0,0,0,0.06);
+}
+
+.modal-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--accent-pink);
+}
+
+.modal-wallet {
+    font-weight: 800;
+    color: var(--accent-yellow);
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    padding: 2px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.88rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+.modal-body {
+    padding: 16px 18px;
+    max-height: 480px;
+    overflow-y: auto;
+}
+
+/* Food Inventory Grid */
+.food-inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.food-card {
+    background: #F9FAFB;
+    border: 1.5px solid #E5E7EB;
+    border-radius: var(--radius-md);
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+body.night-mode .food-card {
+    background: #0F172A;
+    border-color: #334155;
+}
+
+.food-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-pink);
+}
+
+.food-card .food-emoji {
+    font-size: 2.2rem;
+}
+
+.food-card .food-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.food-card .food-qty {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    background: var(--accent-pink);
+    color: white;
+    padding: 1px 6px;
+    border-radius: var(--radius-full);
+}
+
+.food-card .food-boost {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--accent-green);
+}
+
+/* ========================================================
+   MINI-GAME (CATCH THE TREATS)
+   ======================================================== */
+.minigame-hud {
+    display: flex;
+    justify-content: space-between;
+    background: #F3F4F6;
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+body.night-mode .minigame-hud {
+    background: #0F172A;
+}
+
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #BAE6FD;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#miniGameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: transparent;
+}
+
+.canvas-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.canvas-overlay.hidden {
+    display: none;
+}
+
+.overlay-content h4 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: #FDE047;
+}
+
+.overlay-content p {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.controls-hint {
+    font-size: 0.8rem !important;
+    opacity: 0.8;
+    margin: 10px 0 16px 0 !important;
+}
+
+.highlight-text {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #38BDF8;
+}
+
+.primary-btn {
+    background: var(--accent-pink);
+    color: white;
+    border: none;
+    border-radius: var(--radius-full);
+    padding: 10px 24px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(244, 63, 94, 0.4);
+    transition: transform 0.15s;
+}
+
+.primary-btn:hover {
+    transform: scale(1.05);
+}
+
+.primary-btn-sm {
+    background: var(--accent-pink);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+
+.danger-btn {
+    background: #EF4444;
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 10px 16px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    width: 100%;
+}
+
+.mobile-touch-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.touch-btn {
+    background: #E0E7FF;
+    border: 2px solid #C7D2FE;
+    color: #3730A3;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.touch-btn:active {
+    background: #C7D2FE;
+}
+
+/* ========================================================
+   SHOP MODAL
+   ======================================================== */
+.shop-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid rgba(0,0,0,0.06);
+    margin-bottom: 14px;
+}
+
+.tab-btn {
+    background: #F3F4F6;
+    border: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    color: var(--text-muted);
+}
+
+body.night-mode .tab-btn {
+    background: #334155;
+    color: #CBD5E1;
+}
+
+.tab-btn.active {
+    background: var(--accent-pink);
+    color: white;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+.items-catalog {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.catalog-card {
+    background: #F9FAFB;
+    border: 1.5px solid #E5E7EB;
+    border-radius: var(--radius-md);
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+body.night-mode .catalog-card {
+    background: #0F172A;
+    border-color: #334155;
+}
+
+.catalog-card .cat-icon {
+    font-size: 2.2rem;
+}
+
+.catalog-card .cat-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+.catalog-card .cat-desc {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    min-height: 28px;
+}
+
+.catalog-card .cat-btn {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: var(--radius-full);
+    border: none;
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FCD34D;
+}
+
+.catalog-card .cat-btn.owned {
+    background: #DCFCE7;
+    color: #166534;
+    border-color: #86EFAC;
+}
+
+.catalog-card .cat-btn.equipped {
+    background: var(--accent-purple);
+    color: white;
+    border-color: var(--accent-purple);
+}
+
+/* ========================================================
+   SETTINGS MODAL
+   ======================================================== */
+.setting-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.setting-item label {
+    font-weight: 800;
+    font-size: 0.88rem;
+}
+
+.input-inline {
+    display: flex;
+    gap: 8px;
+}
+
+.input-inline input {
+    flex-grow: 1;
+    padding: 8px 12px;
+    border: 1.5px solid #E5E7EB;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-family: inherit;
+    font-weight: 700;
+    outline: none;
+}
+
+body.night-mode .input-inline input {
+    background: #0F172A;
+    border-color: #334155;
+    color: white;
+}
+
+.stats-info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    background: #F9FAFB;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+}
+
+body.night-mode .stats-info-list {
+    background: #0F172A;
+}
+
+.stats-info-list li {
+    display: flex;
+    justify-content: space-between;
+}
+
+.setting-item-row {
+    margin-top: 10px;
+}
+
+/* Utility Hidden */
+.hidden {
+    display: none !important;
+}
+
+/* Bath Bubbles Animation Effect */
+.bath-bubble {
+    position: absolute;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(186,230,253,0.5));
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: riseAndPop 1.2s ease-out forwards;
+}
+
+@keyframes riseAndPop {
+    0% { transform: translateY(0) scale(0.3); opacity: 0.9; }
+    80% { opacity: 0.9; }
+    100% { transform: translateY(-70px) scale(1.3); opacity: 0; }
+}
